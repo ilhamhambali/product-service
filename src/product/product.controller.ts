@@ -31,14 +31,12 @@ export class ProductController {
     return product;
   }
 
-  // Mendengarkan event 'order.created' dari RabbitMQ
   @EventPattern('order.created')
   async handleOrderCreated(
     @Payload() data: { productId: string; quantity: number },
   ) {
     console.log('Received order.created event:', data);
     await this.productService.reduceStock(data.productId, data.quantity);
-    // Hapus cache agar data yang diambil selanjutnya adalah data terbaru
     await this.cacheManager.del(`product_${data.productId}`);
   }
 }

@@ -12,12 +12,11 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.useGlobalPipes(new ValidationPipe());
 
-  // Menghubungkan listener microservice untuk RabbitMQ
   app.connectMicroservice<MicroserviceOptions>({
     transport: Transport.RMQ,
     options: {
       urls: [rabbitmqUrl],
-      queue: 'product_queue', // Nama antrian yang akan didengarkan
+      queue: 'product_queue', 
       queueOptions: {
         durable: false,
       },
