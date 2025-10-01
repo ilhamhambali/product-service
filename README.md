@@ -6,7 +6,9 @@ Layanan ini bertanggung jawab untuk mengelola data produk.
 ```bash
 npm install
 npm run start:dev
+```
 
 ## Menjalankan Tes
 ```bash
 npm run test
+```
